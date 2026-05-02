@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "id": "protocols_not_started_before_traffic",
+      "title": "Traffic was attempted before protocol state was ready",
+      "failure_domain": "protocol",
+      "api_name": "start_protocols",
+      "symptoms": [
+        "Topology not found",
+        "ARP or NS warnings before traffic apply",
+        "Traffic apply or start failure after protocol setup gaps"
+      ],
+      "likely_causes": [
+        "Missing start_protocols or start_all_protocols",
+        "Insufficient wait time after protocol start",
+        "Wrong device or nested_device selection for protocol start"
+      ],
+      "required_checks": [
+        "Verify which protocols were configured and started",
+        "Verify whether protocol start used correct devices, ports, or host IPs",
+        "Verify whether the topology exists in the loaded or created config"
+      ],
+      "request_if_needed": [
+        "Protocol list used in start_protocols",
+        "Device names or nested device names",
+        "Loaded config or topology build steps"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "id": "generic_missing_context",
+      "title": "Failure needs more execution context",
+      "failure_domain": "generic",
+      "api_name": "unknown",
+      "symptoms": [
+        "No direct error in ixia.py method trace",
+        "Failure appears after a long gap or external action"
+      ],
+      "likely_causes": [
+        "Insufficient logging context",
+        "External IxNetwork issue",
+        "Parameter mismatch outside the traced method"
+      ],
+      "required_checks": [
+        "Capture the first error line and nearby IXIA [START] entries",
+        "Capture the input parameters for the failing API",
+        "Capture whether config was loaded or built dynamically"
+      ],
+      "request_if_needed": [
+        "Exact API parameters",
+        "Traffic item names",
+        "Config load or device creation steps"
+      ]
+    }
+  ]
+}

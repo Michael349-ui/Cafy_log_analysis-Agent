@@ -1,0 +1,11 @@
+{
+  "workflow": {
+    "Connect to an existing IxNetwork Session or create a new one": "connect_to_session() (Mandatory)",
+    "load an existing ixncfg config file": "load_config() - (can be used to connect respective ports,also start the protocols by default (Optional)) or add_device() or add_multiple_devices() - (create Topology-DeviceGroups using add_device() or add_multiple_devices() where ports can be send as params for connection)",
+    "adding a network group to the topology": "add_network_group() - (create NetworkGroup and assign it to a Topology(Optional))",
+    "starting the protocols": "start_protocols() (Mandatory)",
+    "adding traffic items": "add_traffic_item() or add_multiple_traffic_items() (Mandatory)",
+    "applying the traffic item and regenerate the traffic": "apply_traffic() and regenerate_traffic() (Mandatory)",
+    "fetching traffic item statistics": "get_stats() (Mandatory)"
+  }
+}

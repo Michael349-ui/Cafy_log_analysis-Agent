@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "id": "traffic_apply_invalid_mac",
+      "title": "Traffic apply fails because endpoints are unresolved",
+      "failure_domain": "traffic",
+      "api_name": "_apply_traffic",
+      "symptoms": [
+        "Error in L2/L3 Traffic Apply",
+        "One or more destination MACs or VPNs are invalid"
+      ],
+      "likely_causes": [
+        "ARP or NS did not resolve before apply",
+        "Protocols were not started before traffic generation",
+        "Traffic endpoints point to stale or missing topology objects"
+      ],
+      "required_checks": [
+        "Confirm start_protocols or start_all_protocols completed before traffic start",
+        "Confirm start_arp or start_arp_classic ran for the active topology",
+        "Check whether traffic items still map to valid endpoints after config load"
+      ],
+      "request_if_needed": [
+        "Traffic item names",
+        "Endpoint port or topology mapping",
+        "Protocol list started before traffic"
+      ]
+    }
+  ]
+}
